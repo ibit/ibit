@@ -10,8 +10,9 @@ Writes, relative to the repository root (two levels up from this file):
   assets/<name>-dark.svg
 
 The page reads as one kyudo shot. The eight stages of shooting (射法八節) form a rule with eight
-ticks, and each section lights its own stage. The hero runs a single ink line from the name into a
-kasumi-mato (霞的) and ends it in one vermilion hit; the target section ends at an empty target.
+ticks; each of the four stage heads lights its own stage, and 的 and 退場 have a plain rule. The
+hero runs a single ink line from the name into a kasumi-mato (霞的) and ends it in one vermilion
+hit; the target section ends at an empty target.
 
 GitHub scales an <img> to its width attribute, capped by the README column (846 px on desktop,
 324 px on a 390 px phone):
