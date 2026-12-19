@@ -18,7 +18,7 @@
   <img src="assets/ashibumi-light.svg" alt="足踏み, Ashibumi: footing, the first of the eight stages of a kyudo shot." width="600">
 </picture>
 
-On campus, I'm part of the kyudo (Japanese archery) club and the athletic association headquarters (体&#8288;育&#8288;会&#8288;本&#8288;部), which coordinates the university's sports&nbsp;clubs.
+On campus, I'm part of the kyudo (Japanese archery) club and the athletic association headquarters&nbsp;(体&#8288;育&#8288;会&#8288;本&#8288;部).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hikiwake-dark.svg">
@@ -26,7 +26,7 @@ On campus, I'm part of the kyudo (Japanese archery) club and the athletic associ
   <img src="assets/hikiwake-light.svg" alt="引分け, Hikiwake: drawing the bow." width="600">
 </picture>
 
-[Scopit](https://github.com/Scopit) is&nbsp;in&nbsp;preparation.
+I'm preparing to launch [Scopit](https://github.com/Scopit).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hanare-dark.svg">

@@ -56,14 +56,14 @@ STATEMENT = (
 
 # Sections in shooting order. `stage` is the place among the eight stages of a shot (射法八節);
 # that tick is lit on the rule, and None draws the plain rule. Bodies are Markdown. The statement
-# above already names the university and Scopit, so the bodies do not say them again.
+# above already gives the university and what Scopit is, so the bodies do not repeat them.
 SECTIONS = (
     dict(file="ashibumi", kanji="足踏み", romaji="Ashibumi", gloss="footing", stage=1,
          alt_note="the first of the eight stages of a kyudo shot",
          body="On campus, I'm part of the kyudo (Japanese archery) club and the athletic association "
-              "headquarters (体育会本部), which coordinates the university's sports clubs."),
+              "headquarters (体育会本部)."),
     dict(file="hikiwake", kanji="引分け", romaji="Hikiwake", gloss="drawing the bow", stage=5,
-         body="[Scopit](https://github.com/Scopit) is in preparation."),
+         body="I'm preparing to launch [Scopit](https://github.com/Scopit)."),
     dict(file="hanare", kanji="離れ", romaji="Hanare", gloss="the release", stage=7,
          body="I design Discord servers and develop Discord bots."),
     dict(file="zanshin", kanji="残心", romaji="Zanshin", gloss="the mind that remains", stage=8,
@@ -352,9 +352,9 @@ def hero(p):
            ".hit{transform-box:fill-box;transform-origin:center;"
            "animation:hit .4s cubic-bezier(.2,.7,.3,1) 1.2s both}"
            "@keyframes hit{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}"
-           ".hz{transform-origin:%(hx)spx %(hy)spx}"
+           ".hz{transform-box:fill-box;transform-origin:center}"
            "@media (max-width:%(phone)spx){.flight{stroke-width:%(lw)s}.hz{transform:scale(%(k)s)}}"
-           ) % dict(L=num(length + 1), hx=num(hx), hy=num(axis), phone=PHONE,
+           ) % dict(L=num(length + 1), phone=PHONE,
                     lw=num(PHONE_LINE_W), k=num(PHONE_HIT))
     return HERO_W, h, body, css
 
@@ -385,17 +385,16 @@ def statement(p):
 
 
 def head_grid():
-    """Geometry shared by every head, so that all of them are the same height."""
-    col = tallest = 0
+    """Geometry shared by every head: the rule, the romaji and the gloss sit at the same place in
+    each, beside the widest kanji column. Each head is as tall as its own content (head())."""
+    col = 0
     for s in SECTIONS:
         _, m = MINCHO.vpath(s["kanji"], KANJI, 0, 0)
         col = max(col, m["bbox"][2] - m["bbox"][0])
-        tallest = max(tallest, m["bbox"][3] - m["bbox"][1])
     rule_y = HEAD_TOP + RULE_DROP
     romaji = rule_y + HEAD_GAP + SERIF.cap * ROMAJI
     gloss = romaji + GLOSS_STEP
-    h = math.ceil(max(HEAD_TOP + tallest, gloss + 0.22 * GLOSS) + HEAD_BOTTOM)
-    return dict(rule_y=rule_y, x=col + COL_GAP, romaji=romaji, gloss=gloss, h=h)
+    return dict(rule_y=rule_y, x=col + COL_GAP, romaji=romaji, gloss=gloss)
 
 
 def rule(stage, g, p):
@@ -421,7 +420,7 @@ def rule(stage, g, p):
 
 def head(sec, p):
     g = head_grid()
-    kanji, _ = vtext(sec["kanji"], KANJI, 0, HEAD_TOP, p["ink"])
+    kanji, km = vtext(sec["kanji"], KANJI, 0, HEAD_TOP, p["ink"])
     romaji, rm = text(SERIF, sec["romaji"], ROMAJI, g["x"], g["romaji"], p["ink"])
     gloss, _ = text(SERIF_I, sec["gloss"], GLOSS, g["x"], g["gloss"], p["sub"])
     parts = [rule(sec["stage"], g, p), kanji, romaji, gloss]
@@ -432,7 +431,10 @@ def head(sec, p):
         x0, x1 = rm["bbox"][2] + 26, cx - TARGET_SMALL - 14
         parts.append('<path %s d="M%s %sH%s"/>' % (p["line"], num(x0), num(axis), num(x1)))
         parts.append(kasumi(cx, axis, TARGET_SMALL, p["band"]))
-    return W, g["h"], "".join(parts), ""
+    # each head ends just under its lowest ink, the kanji column or the gloss, so the paragraph
+    # below starts the same distance from it under every head
+    h = math.ceil(max(km["bbox"][3], g["gloss"] + 0.22 * GLOSS) + HEAD_BOTTOM)
+    return W, h, "".join(parts), ""
 
 
 # ========================================================================================= writing
